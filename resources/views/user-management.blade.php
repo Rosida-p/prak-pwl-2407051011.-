@@ -1,81 +1,32 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>User Management</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            text-align: center;
-        }
+@extends('layouts.app')
 
-        h1 {
-            margin-top: 40px;
-            color: #2c3e50;
-        }
+@section('title', 'User Management')
 
-        p {
-            color: #555;
-        }
+@section('content')
 
-        .table-box {
-            display: inline-block;
-            margin-top: 20px;
-        }
+<h1 style="text-align:center;">User Management</h1>
+<p style="text-align:center;">Ini adalah halaman user management</p>
 
-        table {
-            border-collapse: collapse;
-            background-color: white;
-            box-shadow: 0 4px 10px rgba(238, 8, 154, 0.1);
-            border-radius: 8px;
-            overflow: hidden;
-        }
+<div style="display:flex; justify-content:center; margin-top:20px;">
+<table border="1" cellpadding="10" style="border-collapse:collapse;">
+    
+    <tr style="background-color:#0000ff; color:white;">
+        <th>ID</th>
+        <th>Nama</th>
+        <th>NPM</th>
+        <th>Kelas</th>
+    </tr>
 
-        th {
-            background-color: #c6f01b;
-            color: white;
-            padding: 12px 20px;
-        }
+    @foreach ($users as $user)
+    <tr>
+        <td>{{ $user->id }}</td>
+        <td>{{ $user->name }}</td>
+        <td>{{ $user->npm }}</td>
+        <td>{{ $user->nama_kelas }}</td>
+    </tr>
+    @endforeach
 
-        td {
-            padding: 10px 20px;
-            border-bottom: 1px solid #f60c0ce6;
-        }
+</table>
+</div>
 
-        tr:nth-child(even) {
-            background-color: #0a82eb;
-        }
-
-        tr:hover {
-            background-color: #1b81ed;
-            transition: 0.3s;
-        }
-    </style>
-</head>
-<body>
-
-    <h1>User Management</h1>
-    <p>Ini adalah halaman user management</p>
-
-    <div class="table-box">
-        <table>
-            <tr>
-                <th>Nama</th>
-                <th>NPM</th>
-                <th>Jurusan</th>
-                <th>Prodi</th>
-            </tr>
-
-            @foreach($users as $user)
-            <tr>
-                <td>{{ $user['nama'] }}</td>
-                <td>{{ $user['npm'] }}</td>
-                <td>{{ $user['jurusan'] }}</td>
-                <td>{{ $user['prodi'] }}</td>
-            </tr>
-            @endforeach
-        </table>
-    </div>
-
-</body>
-</html>
+@endsection

@@ -2,39 +2,47 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kelas;
+use App\Models\UserModel;
 use Illuminate\Http\Request;
 
 class UserManagementController extends Controller
 {
+    public $userModel;
+    public $kelasModel;
+
+    public function __construct()
+    {
+        $this->userModel = new UserModel();
+        $this->kelasModel = new Kelas();
+    }
+
     public function index()
     {
-        $users = [
-            [
-                'nama' => 'Rosida Purnala Sari',
-                'npm' => '2407051011',
-                'jurusan' => 'Ilmu Komputer',
-                'prodi' => 'Manajemen Informatika'
-            ],
-            [
-                'nama' => 'Qorina Qisty',
-                'npm' => '2407051028',
-                'jurusan' => 'Ilmu Komputer',
-                'prodi' => 'Manajemen Informatika'
-            ],
-            [
-                'nama' => 'Zulfa Riana',
-                'npm' => '2407051010',
-                'jurusan' => 'Ilmu Komputer',
-                'prodi' => 'Manajemen Informatika'
-            ],
-            [
-                'nama' => 'Adelia Agus Safitri',
-                'npm' => '2407051024',
-                'jurusan' => 'Ilmu Komputer',
-                'prodi' => 'Manajemen Informatika'
-            ],
+        $users = $this->userModel->getUser();
+        return view('user-management', compact('users'));
+    }
+
+    public function create()
+    {
+        $kelas = $this->kelasModel->getKelas();
+
+        $data = [
+            'judul' => 'Tambah User',
+            'kelas' => $kelas
         ];
 
-        return view('user-management', compact('users'));
+        return view('user-management-create', $data);
+    }
+
+    public function store(Request $request)
+    {
+        $this->userModel->create([
+            'nama' => $request->input('nama'),
+            'npm' => $request->input('npm'),
+            'kelas_id' => $request->input('kelas_id')
+        ]);
+
+        return redirect()->route('user-management.index');
     }
 }
