@@ -12,12 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('user', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('npm');
-            $table->foreignId('kelas_id')->constrained('kelas');
-            $table->timestamps();
-        });
+    $table->uuid('id')->primary();
+    $table->string('name');
+    $table->string('npm');
+    $table->foreignId('kelas_id')->constrained('kelas');
+    $table->timestamps();
+});
     }
 
     /**
