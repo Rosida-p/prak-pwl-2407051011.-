@@ -13,41 +13,43 @@
 </div>
 
 <div style="display:flex; justify-content:center;">
-<table border="1" cellpadding="10" style="border-collapse:collapse;">
-    
-    <tr style="background-color:#0000ff; color:white;">
-        <th>ID</th>
-        <th>Nama</th>
-        <th>NPM</th>
-        <th>Kelas</th>
-        <th>Aksi</th>
-    </tr>
+    <table border="1" cellpadding="10" style="border-collapse:collapse;">
+        <tr style="background-color:#0000ff; color:white;">
+            <th>ID</th>
+            <th>Nama</th>
+            <th>NPM</th>
+            <th>Kelas</th>
+            <th>Aksi</th>
+        </tr>
 
-    @foreach ($users as $user)
-    <tr>
-        <td>{{ $user->id }}</td>
-        <td>{{ $user->name }}</td>
-        <td>{{ $user->npm }}</td>
-        <td>{{ $user->nama_kelas }}</td>
-        <td>
+        @foreach ($users as $user)
+        <tr>
+            <td>{{ $user->id }}</td>
+            <td>{{ $user->name }}</td>
+            <td>{{ $user->npm }}</td>
+            <td>{{ $user->nama_kelas }}</td>
+            <td>
 
-            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editModal{{ $user->id }}">
-                Edit
-            </button>
-
-            <form action="{{ route('user-management.destroy', $user->id) }}" method="POST" style="display:inline;">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="btn btn-danger">
-                    Hapus
+                <button class="btn btn-warning"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editModal{{ $user->id }}">
+                    Edit
                 </button>
-            </form>
 
-        </td>
-    </tr>
-    @endforeach
+                <form action="{{ route('user-management.destroy', $user->id) }}" method="POST" style="display:inline;">
+                    @csrf
+                    @method('DELETE')
 
-</table>
+                    <button type="submit" class="btn btn-danger">
+                        Hapus
+                    </button>
+                </form>
+
+            </td>
+        </tr>
+        @endforeach
+
+    </table>
 </div>
 
 @foreach ($users as $user)
