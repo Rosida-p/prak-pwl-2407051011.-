@@ -1,36 +1,42 @@
 <?php
 
-
 namespace Database\Seeders;
 
-
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 
-
 class RoleSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $mahasiswaRole = Role::create(['name' => 'mahasiswa']);
-        $dosenRole = Role::create(['name' => 'dosen']);
+        // ROLE (aman dari duplikat)
+        $dosenRole = Role::firstOrCreate([
+            'name' => 'dosen',
+            'guard_name' => 'web'
+        ]);
 
+        $mahasiswaRole = Role::firstOrCreate([
+            'name' => 'mahasiswa',
+            'guard_name' => 'web'
+        ]);
 
-        $dosenPermissions = [
+        // PERMISSIONS
+        $permissions = [
             'view-users',
             'create-users',
             'update-users',
             'delete-users',
         ];
-        foreach ($dosenPermissions as $permission) {
-            Permission::create(['name' => $permission]);
+
+        foreach ($permissions as $permission) {
+            Permission::firstOrCreate([
+                'name' => $permission,
+                'guard_name' => 'web'
+            ]);
         }
-        $dosenRole->givePermissionTo($dosenPermissions);
-       
+
+        // kasih permission ke dosen
+        $dosenRole->syncPermissions($permissions);
     }
 }

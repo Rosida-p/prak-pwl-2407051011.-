@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-// use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -21,6 +21,22 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        $this->registerPolicies();
+
+        Gate::define('view-users', function ($user) {
+            return $user->hasRole('dosen');
+        });
+
+        Gate::define('create-users', function ($user) {
+            return $user->hasRole('dosen');
+        });
+
+        Gate::define('update-users', function ($user) {
+            return $user->hasRole('dosen');
+        });
+
+        Gate::define('delete-users', function ($user) {
+            return $user->hasRole('dosen');
+        });
     }
 }

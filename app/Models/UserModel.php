@@ -3,17 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Str;
 use Spatie\Permission\Traits\HasRoles;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class UserModel extends Authenticatable
 {
     use HasFactory, HasRoles;
 
+    // 🔥 FIX UTAMA DI SINI
+    protected $table = 'users';
 
-    protected $table = 'user';
     protected $guarded = ['id'];
 
     public $incrementing = false;
@@ -35,8 +35,8 @@ class UserModel extends Authenticatable
 
     public function getUser()
     {
-        return $this->join('kelas', 'kelas.id', '=', 'user.kelas_id')
-            ->select('user.*', 'kelas.nama_kelas as nama_kelas')
+        return $this->join('kelas', 'kelas.id', '=', 'users.kelas_id')
+            ->select('users.*', 'kelas.nama_kelas as nama_kelas')
             ->get();
     }
 }
